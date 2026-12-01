@@ -7,7 +7,6 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import emailjs from '@emailjs/browser';
 import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -79,12 +78,8 @@ const ContattiPage = () => {
     }
   }, [location.hash]);
 
-  // EmailJS configuration
-  const emailjsConfig = {
-    serviceId: 'service_hrgp14c',
-    templateId: 'template_o7vf7zd',
-    publicKey: 'BCHt0w0wHXivt1zly'
-  };
+  // Endpoint del modulo (Google Apps Script)
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzL8XiGlfkvGtci58zz1OSXiUNhz_jmIAbeqFuwADoj4cAS9KC76H_LC6892wCC9pDV3w/exec';
 
   const roomOptions = [
     { id: 'cucina', label: 'Cucina' },
@@ -129,21 +124,24 @@ const ContattiPage = () => {
 
       // Prepare email data
       const emailData = {
-        name: data.name,
-        surname: data.surname || '-',
-        email: data.email || 'Non fornita',
-        phone: data.phone,
-        interested_rooms: formattedRooms,
-        project_description: data.projectDescription || 'Nessuna descrizione fornita'
-      };
+      nome: data.name,
+      cognome: data.surname || '-',
+      email: data.email || '',
+      telefono: data.phone,
+      lavori_richiesti: formattedRooms,
+      descrizione: data.projectDescription || 'Nessuna descrizione fornita'
+    };
 
-      // Send email using EmailJS
-      await emailjs.send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        emailData,
-        emailjsConfig.publicKey
-      );
+      // Invio tramite Google Apps Script
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(emailData)
+      });
+      const result = await response.json();
+      if (!result.ok) {
+        throw new Error('Invio non riuscito');
+      }
 
       // Success feedback
       toast({
