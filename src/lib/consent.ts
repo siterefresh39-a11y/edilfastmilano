@@ -5,6 +5,9 @@ const STORAGE_KEY = 'edilfast_consent_v1';
 const GOOGLE_TAG_ID = 'GTM-WB39ZVJ7';
 const AW_FORM = 'AW-18581256772/c8l8CIODq7odEMT0nZxF';
 const AW_PHONE = 'AW-18581256772/I8YcCKfYt7wdEMT0nZxF';
+// Conversione "Clic WhatsApp" (secondaria) in Google Ads: incollare qui l'etichetta
+// quando la conversione è creata. Finché è vuota non parte nessun invio.
+const AW_WHATSAPP = '';
 const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
 
 export const OPEN_SETTINGS_EVENT = 'edilfast:open-cookie-settings';
@@ -130,5 +133,14 @@ export function initPhoneClickTracking() {
     const target = e.target as Element | null;
     const link = target?.closest?.('a[href^="tel:"]');
     if (link) trackConversion(AW_PHONE);
+  });
+}
+
+// Conta il clic sui pulsanti WhatsApp (link wa.me), solo con consenso
+export function initWhatsAppClickTracking() {
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const link = target?.closest?.('a[href*="wa.me/"]');
+    if (link && AW_WHATSAPP) trackConversion(AW_WHATSAPP);
   });
 }
