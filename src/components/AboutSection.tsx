@@ -7,7 +7,7 @@ const AboutSection = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
-          <div className="order-2 lg:order-1">
+          <div className="order-1 lg:order-1">
             <div className="mb-8">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-foreground mb-2">
                 Chi Siamo
@@ -89,9 +89,9 @@ const AboutSection = () => {
           </div>
 
           {/* Logo */}
-          <div className="order-1 lg:order-2">
+          <div className="order-2 lg:order-2">
             <div className="flex justify-center lg:justify-end">
-              <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-background to-muted/20 rounded-3xl p-6 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300 border border-border/30">
+              <div className="w-40 h-40 sm:w-80 sm:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-background to-muted/20 rounded-3xl p-6 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300 border border-border/30">
                 <img 
                   src="/lovable-uploads/012fb361-4926-4947-8016-0db47d733f90.png"
                   alt="EDIL FAST MILANO Logo"

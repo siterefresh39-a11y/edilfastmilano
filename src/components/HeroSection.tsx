@@ -17,7 +17,7 @@ const HeroSection = () => {
                       lg:bg-cover lg:bg-[center_top]
                       mobile:bg-contain mobile:bg-[center_top_20%]" 
             style={{
-              backgroundImage: `url(/lovable-uploads/69e8ec4d-7f2e-4387-a5e0-facf174a7b69.png)`,
+              backgroundImage: `url(/lovable-uploads/hero-edilfast.webp)`,
               opacity: opacity,
               transform: `scale(${scale})`
             }}>
@@ -48,6 +48,13 @@ const HeroSection = () => {
             Richiedi preventivo gratuito
           </Link>
         </div>
+        <p className="mt-4 text-sm md:text-base text-white/90">
+          <a href="tel:+393515663803" className="font-semibold underline-offset-4 hover:underline">
+            351 566 3803
+          </a>
+          <span className="mx-2">·</span>
+          Lun-Sab 7:00-20:00
+        </p>
       </div>
 
       {/* Scroll indicator */}

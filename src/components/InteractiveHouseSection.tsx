@@ -218,7 +218,7 @@ const InteractiveHouseSection = () => {
                   <div className="relative z-10 w-full h-full flex items-center justify-center p-1">
                     <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
                       <img 
-                        src="/lovable-uploads/cb8f97e5-a7ab-40df-b2e6-dd1c77820187.png" 
+                        src="/lovable-uploads/pin-edilfast.webp" 
                         alt="EDIL FAST icon"
                         className="w-full h-full object-contain p-1"
                       />

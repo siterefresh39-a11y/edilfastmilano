@@ -34,10 +34,17 @@ const CookieBanner = () => {
     <div
       role="dialog"
       aria-label="Preferenze cookie"
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-background p-4 shadow-2xl md:p-5"
+      className="fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-background p-3 shadow-2xl md:p-5"
     >
       <div className="mx-auto max-w-4xl">
-        <p className="text-sm text-foreground">
+        <p className="text-xs text-foreground md:hidden">
+          Usiamo cookie tecnici e, solo se accetti, cookie di Google per misurare le richieste
+          dagli annunci.{' '}
+          <Link to="/privacy-policy#cookie" className="underline">
+            Maggiori informazioni
+          </Link>
+        </p>
+        <p className="hidden text-sm text-foreground md:block">
           Questo sito usa cookie tecnici, necessari al suo funzionamento. Con il tuo consenso usa
           anche i cookie di Google per misurare quante richieste arrivano dai nostri annunci.
           Puoi scegliere liberamente e cambiare idea in qualsiasi momento.{' '}
@@ -71,16 +78,16 @@ const CookieBanner = () => {
           </div>
         )}
 
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-3 grid grid-cols-3 gap-2 md:mt-4 md:flex md:justify-end">
           {customizing ? (
-            <Button onClick={() => choose(adsOn ? 'granted' : 'denied')}>Salva la mia scelta</Button>
+            <Button className="col-span-3" onClick={() => choose(adsOn ? 'granted' : 'denied')}>Salva la mia scelta</Button>
           ) : (
             <>
-              <Button variant="outline" onClick={() => setCustomizing(true)}>
+              <Button variant="outline" className="px-2" onClick={() => setCustomizing(true)}>
                 Personalizza
               </Button>
-              <Button onClick={() => choose('denied')}>Rifiuta</Button>
-              <Button onClick={() => choose('granted')}>Accetta</Button>
+              <Button className="px-2" onClick={() => choose('denied')}>Rifiuta</Button>
+              <Button className="px-2" onClick={() => choose('granted')}>Accetta</Button>
             </>
           )}
         </div>
