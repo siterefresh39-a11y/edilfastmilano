@@ -114,3 +114,10 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+/* Da telefono, finché il banner cookie è aperto, lo teniamo sopra la barra "Chiama ora · WhatsApp"
+   così il pulsante per chiamare resta sempre visibile. Solo nelle pagine che hanno la barra. */
+@media (max-width: 767px) {
+  body:has([data-callbar]) [data-cookie-banner] {
+    bottom: var(--callbar-height, 73px);
+  }
+}

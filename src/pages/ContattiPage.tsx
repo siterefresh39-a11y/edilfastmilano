@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Loader2, MessageCircle } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -27,14 +27,30 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+// Pacchetti delle pagine servizio (arrivano nell'indirizzo: ?stanza=cucina&pacchetto=premium)
+const PACKAGE_LABELS: Record<string, string> = {
+  'standard': 'Standard',
+  'premium': 'Premium',
+  'super-premium': 'Super Premium'
+};
+
+const WHATSAPP_URL = `https://wa.me/393515663803?text=${encodeURIComponent('Ciao, ho provato a inviare la richiesta dal sito ma non è partita. Vorrei un preventivo per una ristrutturazione')}`;
+
 const ContattiPage = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const errorRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { toast } = useToast();
+
+  // Stanza e pacchetto scelti nella pagina servizio, se il visitatore arriva da lì
+  const searchParams = new URLSearchParams(location.search);
+  const preselectedRoom = searchParams.get('stanza') || '';
+  const preselectedPackage = PACKAGE_LABELS[searchParams.get('pacchetto') || ''] || '';
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -43,7 +59,7 @@ const ContattiPage = () => {
       surname: '',
       email: '',
       phone: '',
-      interestedRooms: [],
+      interestedRooms: ['cucina', 'salotto', 'bagno', 'camera', 'cantina'].includes(preselectedRoom) ? [preselectedRoom] : [],
       projectDescription: '',
       privacy: false
     }
@@ -86,6 +102,7 @@ const ContattiPage = () => {
     { id: 'salotto', label: 'Salotto' },
     { id: 'bagno', label: 'Bagno' },
     { id: 'camera', label: 'Camera da letto' },
+    { id: 'cantina', label: 'Cantina' },
     { id: 'casa-completa', label: 'Casa completa' },
     { id: 'altro', label: 'Altro' }
   ];
@@ -114,6 +131,7 @@ const ContattiPage = () => {
   // Handle form submission
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
+    setSendError(false);
     
     try {
       // Format interested rooms for email
@@ -121,6 +139,9 @@ const ContattiPage = () => {
         .map(roomId => roomOptions.find(option => option.id === roomId)?.label)
         .filter(Boolean)
         .join(', ');
+      const roomsWithPackage = preselectedPackage
+        ? `${formattedRooms} (pacchetto scelto sul sito: ${preselectedPackage})`
+        : formattedRooms;
 
       // Prepare email data
       const emailData = {
@@ -128,7 +149,7 @@ const ContattiPage = () => {
       cognome: data.surname || '-',
       email: data.email || '',
       telefono: data.phone,
-      lavori_richiesti: formattedRooms,
+      lavori_richiesti: roomsWithPackage,
       descrizione: data.projectDescription || 'Nessuna descrizione fornita'
     };
 
@@ -158,9 +179,12 @@ const ContattiPage = () => {
       
     } catch (error) {
       console.error('Error sending email:', error);
+      setSendError(true);
+      // Porta in vista il riquadro con Chiama e WhatsApp (da telefono il visitatore è in fondo al modulo)
+      setTimeout(() => errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
       toast({
         title: "Errore nell'invio",
-        description: "Si è verificato un errore. Riprova più tardi o contattaci direttamente.",
+        description: "Chiamaci o scrivici su WhatsApp: trovi i pulsanti qui sotto.",
         variant: "destructive",
       });
     } finally {
@@ -249,6 +273,35 @@ const ContattiPage = () => {
                 }`}
               >
                 <div className="bg-white rounded-3xl p-8 shadow-2xl border border-border/50">
+                  {preselectedPackage && preselectedRoom && !submitted && (
+                    <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm text-secondary">
+                      Hai scelto: <span className="font-semibold">{roomOptions.find(r => r.id === preselectedRoom)?.label || preselectedRoom}</span>, pacchetto <span className="font-semibold">{preselectedPackage}</span>. È già indicato qui sotto: lascia nome e telefono e ti richiamiamo.
+                    </div>
+                  )}
+                  {sendError && (
+                    <div ref={errorRef} role="alert" className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-red-800">
+                      <p className="font-semibold">La richiesta non è partita.</p>
+                      <p className="text-sm mb-3">Ci scusiamo: contattaci direttamente, ti rispondiamo noi.</p>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <a
+                          href="tel:+393515663803"
+                          className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-white font-semibold py-3 px-4"
+                        >
+                          <Phone size={18} />
+                          Chiama 351 566 3803
+                        </a>
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-green-500 text-white font-semibold py-3 px-4"
+                        >
+                          <MessageCircle size={18} />
+                          Scrivi su WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  )}
                   {submitted && (
                     <div role="status" className="mb-6 rounded-xl border border-green-300 bg-green-50 p-4 text-green-800">
                       <p className="font-semibold">Richiesta inviata. Grazie!</p>
