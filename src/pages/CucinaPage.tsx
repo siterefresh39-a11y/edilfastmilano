@@ -2,7 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ChefHat, Check, Sparkles, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -43,7 +45,7 @@ const CucinaPage = () => {
       imageAlt: getImageAlt('standard'),
       services: [
         { icon: "🎨", title: 'Tinteggiatura', description: 'Verniciatura pareti con prodotti di qualità' },
-        { icon: "🔲", title: 'Piastrelamento', description: 'Posa piastrelle per rivestimenti cucina' },
+        { icon: "🔲", title: 'Posa piastrelle', description: 'Posa piastrelle per rivestimenti cucina' },
         { icon: "✨", title: 'Pulizia post lavori', description: 'Pulizia completa post intervento' }
       ]
     },
@@ -57,7 +59,7 @@ const CucinaPage = () => {
       services: [
         { icon: "🚚", title: 'Trasporto montaggio mobili ed arredo', description: 'Consegna e installazione completa mobili cucina' },
         { icon: "🎨", title: 'Tinteggiatura', description: 'Verniciatura pareti con prodotti di qualità' },
-        { icon: "🔲", title: 'Piastrelamento', description: 'Posa piastrelle per rivestimenti cucina' },
+        { icon: "🔲", title: 'Posa piastrelle', description: 'Posa piastrelle per rivestimenti cucina' },
         { icon: "📦", title: 'Trasporto materiale', description: 'Consegna di tutti i materiali necessari' },
         { icon: "✨", title: 'Pulizia finale', description: 'Pulizia completa e sanificazione ambiente' }
       ]
@@ -72,7 +74,7 @@ const CucinaPage = () => {
       services: [
         { icon: "🚚", title: 'Trasporto montaggio mobili', description: 'Consegna e installazione professionale mobili' },
         { icon: "📦", title: 'Trasporto materiale', description: 'Consegna di tutti i materiali necessari' },
-        { icon: "🔲", title: 'Piastrelamento', description: 'Posa piastrelle per rivestimenti cucina' },
+        { icon: "🔲", title: 'Posa piastrelle', description: 'Posa piastrelle per rivestimenti cucina' },
         { icon: "🎨", title: 'Tinteggiatura', description: 'Verniciatura pareti con prodotti di qualità' },
         { icon: "🛠️", title: 'Demolizione creazioni pareti', description: 'Demolizioni e creazione nuove strutture murarie' },
         { icon: "♻️", title: 'Smaltimento certificato', description: 'Gestione rifiuti con documentazione ufficiale' },
@@ -95,21 +97,10 @@ const CucinaPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      {/* Navigation with back to home */}
-      <nav className="relative z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-        <div className="container mx-auto px-4 py-4">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft size={20} />
-            Torna alla Home
-          </Link>
-        </div>
-      </nav>
+      <Navigation />
 
       {/* Hero Section con icona */}
-      <section className="relative pt-20 pb-12 overflow-hidden">
+      <section className="relative pt-28 pb-12 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-primary to-primary/80 rounded-2xl mb-8 shadow-lg">
             <ChefHat className="w-10 h-10 text-white" />
@@ -120,8 +111,10 @@ const CucinaPage = () => {
           </h1>
           
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Realizziamo la cucina dei tuoi sogni con soluzioni complete e professionali
+            Ristrutturiamo la tua cucina a Milano: demolizioni, piastrelle, pittura e montaggio dei mobili.
           </p>
+
+          <CtaChiamaPreventivo stanza="cucina" className="mt-8" />
         </div>
       </section>
 

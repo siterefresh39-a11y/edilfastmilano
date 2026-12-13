@@ -37,6 +37,12 @@ const Footer = () => {
             </p>
           </div>
         </div>
+        <p className="mt-6 text-center text-sm">
+          <a href="tel:+393515663803" className="font-semibold underline-offset-4 hover:underline">
+            Tel. 351 566 3803
+          </a>
+          <span className="opacity-80"> · Lun-Sab 7:00-20:00</span>
+        </p>
         <p className="mt-6 text-center text-xs opacity-70">
           O.M.P. S.A.S. DI PALERMO ANTONIO &amp; C. · P.IVA 09786740960 · Via Dante 33, 22070 Carbonate (CO)
         </p>
