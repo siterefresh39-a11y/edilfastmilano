@@ -111,6 +111,13 @@ const Navigation = () => {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href="tel:+393515663803"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-4 py-3 text-lg font-semibold rounded-xl text-center bg-primary text-white"
+              >
+                Chiama 351 566 3803
+              </a>
             </div>
           </div>
         </div>
