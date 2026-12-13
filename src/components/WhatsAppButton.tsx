@@ -9,7 +9,7 @@ const WhatsAppButton = () => {
     <>
       {/* Cellulare: barra fissa in basso, larga, con Chiama + WhatsApp */}
       <div className="md:hidden h-20" aria-hidden="true" />
-      <div className="md:hidden fixed inset-x-0 bottom-0 z-50 flex gap-2 p-3 bg-background/95 backdrop-blur border-t border-border shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+      <div data-callbar className="md:hidden fixed inset-x-0 bottom-0 z-50 flex gap-2 p-3 bg-background/95 backdrop-blur border-t border-border shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
         <a
           href={`tel:+${phoneNumber}`}
           className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-white font-semibold py-3 text-base shadow-lg active:opacity-90"

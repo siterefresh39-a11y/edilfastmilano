@@ -33,6 +33,7 @@ const CookieBanner = () => {
   return (
     <div
       role="dialog"
+      data-cookie-banner
       aria-label="Preferenze cookie"
       className="fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-background p-3 shadow-2xl md:p-5"
     >
