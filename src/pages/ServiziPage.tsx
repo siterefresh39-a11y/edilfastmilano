@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChefHat, Sofa, Bath, Bed, Warehouse } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import CtaChiamaPreventivo from '@/components/CtaChiamaPreventivo';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const ServiziPage = () => {
@@ -86,8 +87,7 @@ const ServiziPage = () => {
                 <span className="block text-primary font-medium">Servizi</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Offriamo soluzioni complete per ogni esigenza edilizia, 
-                dalla progettazione alla realizzazione finale
+                Bagni, cucine, soggiorni, camere e cantine a Milano e hinterland: dalla demolizione alle finiture
               </p>
             </div>
 
@@ -128,6 +128,8 @@ const ServiziPage = () => {
                 </div>
               ))}
             </div>
+
+            <CtaChiamaPreventivo className="mt-16" />
           </div>
         </section>
       </main>

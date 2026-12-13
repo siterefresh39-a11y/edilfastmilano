@@ -1,6 +1,7 @@
 import { Youtube, Instagram, Linkedin, Facebook } from "lucide-react";
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const SocialPage = () => {
@@ -57,7 +58,7 @@ const SocialPage = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-16 pb-20 bg-background">
+      <section className="pt-28 pb-20 bg-background">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-5xl font-light text-foreground mb-6">
             I Nostri Social Media
@@ -66,6 +67,7 @@ const SocialPage = () => {
             Seguici sui nostri canali social per rimanere aggiornato sui progetti, 
             le novità e i dietro le quinte di Edil Fast Milano
           </p>
+          <CtaChiamaPreventivo className="mt-8" note="Ti piace quello che vedi? Sopralluogo e preventivo gratuiti a Milano" />
         </div>
       </section>
 
@@ -145,6 +147,10 @@ const SocialPage = () => {
           </div>
         </div>
 
+      </section>
+
+      <section className="pb-20 px-6">
+        <CtaChiamaPreventivo note="Vuoi un lavoro così a casa tua? Chiamaci o chiedi il preventivo gratuito" />
       </section>
 
       {/* Footer */}

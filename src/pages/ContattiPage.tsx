@@ -20,7 +20,7 @@ const formSchema = z.object({
   surname: z.string().optional(),
   email: z.string().email('Inserisci un indirizzo email valido').optional().or(z.literal('')),
   phone: z.string().min(6, 'Inserisci un numero di telefono per essere richiamato'),
-  interestedRooms: z.array(z.string()).min(1, 'Seleziona almeno una stanza'),
+  interestedRooms: z.array(z.string()),
   projectDescription: z.string().optional(),
   privacy: z.boolean().refine(val => val === true, 'Devi accettare la privacy policy')
 });
@@ -121,6 +121,12 @@ const ContattiPage = () => {
       action: 'mailto:edilfastmilan@gmail.com'
     },
     {
+      icon: MessageCircle,
+      title: 'WhatsApp',
+      value: 'Scrivici su WhatsApp',
+      action: 'https://wa.me/393515663803?text=' + encodeURIComponent('Ciao, vi contatto per informazioni riguardo una ristrutturazione')
+    },
+    {
       icon: Clock,
       title: 'Orari',
       value: 'Lun-Sab 7:00 - 20:00',
@@ -138,7 +144,7 @@ const ContattiPage = () => {
       const formattedRooms = data.interestedRooms
         .map(roomId => roomOptions.find(option => option.id === roomId)?.label)
         .filter(Boolean)
-        .join(', ');
+        .join(', ') || 'Non indicato';
       const roomsWithPackage = preselectedPackage
         ? `${formattedRooms} (pacchetto scelto sul sito: ${preselectedPackage})`
         : formattedRooms;
@@ -199,30 +205,33 @@ const ContattiPage = () => {
       <main className="pt-16">
         <section
           ref={sectionRef}
-          className="min-h-screen bg-background flex items-center py-24"
+          className="min-h-screen bg-background flex items-center py-12 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-6">
             <div
-              className={`text-center mb-20 transition-all duration-1000 ${
+              className={`text-center mb-10 lg:mb-20 transition-all duration-1000 ${
                 isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-12'
               }`}
             >
               <h1 className="text-5xl lg:text-6xl font-light text-secondary mb-6">
-                Inizia Ora
-                <span className="block text-primary font-medium">Il Tuo Progetto</span>
+                Preventivo e sopralluogo
+                <span className="block text-primary font-medium">gratuiti a Milano</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Contattaci per una consulenza gratuita e trasforma la tua visione 
-                in realtà architettonica
+                Lascia nome e telefono: ti richiamiamo per fissare il sopralluogo.
+                {' '}Preferisci parlare subito?{' '}
+                <a href="tel:+393515663803" className="font-semibold text-primary underline-offset-4 hover:underline">
+                  Chiama il 351 566 3803
+                </a>
               </p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-16">
               {/* Contact Information */}
               <div
-                className={`transition-all duration-1000 delay-300 ${
+                className={`order-2 lg:order-1 transition-all duration-1000 delay-300 ${
                   isVisible 
                     ? 'opacity-100 translate-y-0' 
                     : 'opacity-0 translate-y-12'
@@ -249,6 +258,7 @@ const ContattiPage = () => {
                         {info.action ? (
                           <a 
                             href={info.action}
+                            {...(info.action.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                             className="text-muted-foreground hover:text-primary transition-colors duration-300"
                           >
                             {info.value}
@@ -266,7 +276,7 @@ const ContattiPage = () => {
               <div
                 id="contact-form"
                 ref={formRef}
-                className={`transition-all duration-1000 delay-500 ${
+                className={`order-1 lg:order-2 transition-all duration-1000 delay-500 ${
                   isVisible 
                     ? 'opacity-100 translate-y-0' 
                     : 'opacity-0 translate-y-12'
@@ -404,7 +414,7 @@ const ContattiPage = () => {
                         render={() => (
                           <FormItem>
                             <FormLabel className="text-sm font-medium text-secondary">
-                              Sei interessato a una ristrutturazione di? *
+                              Che lavoro ti interessa? (facoltativo)
                             </FormLabel>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
                               {roomOptions.map((room) => (
