@@ -87,7 +87,7 @@ const InteractiveHouseSection = () => {
   };
 
   return (
-    <section className="relative pt-32 pb-20 bg-gradient-to-b from-background to-muted/20 overflow-hidden">
+    <section className="relative pt-16 pb-16 bg-gradient-to-b from-background to-muted/20 overflow-hidden">
       {/* Fade overlay per la transizione */}
       <AnimatePresence>
         {isAnimating && (
@@ -111,12 +111,8 @@ const InteractiveHouseSection = () => {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            L'Esperienza EDIL FAST
+            Cosa vuoi ristrutturare?
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Scopri come trasformiamo le tue idee in realtà attraverso tecnologie innovative 
-            e un approccio all'avanguardia
-          </p>
         </motion.div>
 
         <motion.div 
@@ -133,7 +129,8 @@ const InteractiveHouseSection = () => {
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative w-full max-w-4xl aspect-square">
               <img 
-                src="/lovable-uploads/906b8b1b-55be-4955-828e-eb9339d7273c.png"
+                src="/lovable-uploads/casa-interattiva.webp"
+                loading="lazy"
                 alt="Progetto EDIL FAST - Planimetria Interattiva"
                 className="w-full h-full object-contain drop-shadow-2xl"
               />
@@ -314,7 +311,7 @@ const InteractiveHouseSection = () => {
                 >
                   ✨
                 </motion.div>
-                <span>Clicca sui pin per scoprire nel dettaglio i punti di forza del nostro metodo</span>
+                <span>Tocca una stanza per vedere cosa facciamo</span>
                 <motion.div
                   animate={{ rotate: [0, 360] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
@@ -323,9 +320,6 @@ const InteractiveHouseSection = () => {
                   🏠
                 </motion.div>
               </div>
-              <p className="text-sm font-medium text-muted-foreground">
-                Esplora le nostre specializzazioni cliccando sulle icone interattive
-              </p>
             </div>
           </div>
         </motion.div>

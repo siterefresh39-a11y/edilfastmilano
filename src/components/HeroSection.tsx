@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
 const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
   useEffect(() => {
@@ -10,23 +9,26 @@ const HeroSection = () => {
   }, []);
   const opacity = Math.max(0, 1 - scrollY / 600);
   const scale = Math.max(1, 1 + scrollY / 2000);
-  return <section className="relative h-screen overflow-hidden">
+  return <section className="relative h-screen overflow-hidden bg-secondary">
       <div className="absolute inset-0 bg-no-repeat transition-all duration-1000 ease-out
-                      bg-cover bg-[center_top_10%] 
-                      md:bg-cover md:bg-[center_top_5%]
-                      lg:bg-cover lg:bg-[center_top]
-                      mobile:bg-contain mobile:bg-[center_top_20%]" 
+                      bg-cover bg-center" 
             style={{
-              backgroundImage: `url(/lovable-uploads/hero-edilfast.webp)`,
+              backgroundImage: `url(/lovable-uploads/hero-bagno.webp)`,
               opacity: opacity,
               transform: `scale(${scale})`
             }}>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/30" />
       </div>
       
       
+      <img
+        src="/lovable-uploads/logo-edilfast.webp"
+        alt="Edilfast Milano"
+        className="absolute left-1/2 top-5 z-10 h-20 -translate-x-1/2 rounded-xl shadow-lg"
+      />
+
       {/* Testo e pulsanti principali */}
-      <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-36 pt-24 bg-gradient-to-t from-black/80 via-black/50 to-transparent text-center">
+      <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-36 pt-24 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-center">
         <h1 className="text-3xl md:text-5xl font-semibold text-white mb-3">
           Ristrutturazioni a Milano
         </h1>
@@ -36,17 +38,17 @@ const HeroSection = () => {
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a
             href="tel:+393515663803"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 text-lg shadow-lg transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-chiama text-white font-semibold px-8 py-4 text-lg shadow-lg transition-colors"
           >
             <Phone className="w-5 h-5" />
             Chiama ora
           </a>
-          <Link
-            to="/contatti#contact-form"
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-white text-secondary hover:bg-white/90 font-semibold px-8 py-4 text-lg shadow-lg transition-colors"
+          <a
+            href="#richiesta"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-white text-secondary hover:bg-white/90 font-semibold px-4 sm:px-8 py-4 text-lg shadow-lg transition-colors"
           >
-            Richiedi preventivo gratuito
-          </Link>
+            Fatti richiamare: preventivo gratuito
+          </a>
         </div>
         <p className="mt-4 text-sm md:text-base text-white/90">
           <a href="tel:+393515663803" className="font-semibold underline-offset-4 hover:underline">

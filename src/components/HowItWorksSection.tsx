@@ -51,7 +51,7 @@ const HowItWorksSection = () => {
         <div className="mt-10 text-center">
           <a
             href="tel:+393515663803"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 text-lg shadow-lg transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-chiama text-white font-semibold px-8 py-4 text-lg shadow-lg transition-colors"
           >
             <Phone className="w-5 h-5" />
             Chiama ora: 351 566 3803

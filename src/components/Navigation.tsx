@@ -29,7 +29,7 @@ const Navigation = () => {
     { path: '/', label: 'Home' },
     { path: '/servizi', label: 'Servizi' },
     { path: '/progetti', label: 'Progetti' },
-    { path: '/social', label: 'Social' },
+    { path: '/social', label: 'Foto e video' },
     { path: '/contatti', label: 'Contatti' },
   ];
 
