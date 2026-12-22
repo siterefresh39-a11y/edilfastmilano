@@ -5,12 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
+import ModuloRapido from "@/components/ModuloRapido";
+import LavoriPrimaDopo from "@/components/LavoriPrimaDopo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Bath, Check, Sparkles, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const MaterialiPage = () => {
-  const [selectedPackage, setSelectedPackage] = useState<'standard' | 'premium' | 'super-premium'>('standard');
+  const [selectedPackage, setSelectedPackage] = useState<'standard' | 'premium' | 'super-premium'>('super-premium');
 
   const packages = {
     'standard': {
@@ -18,7 +20,7 @@ const MaterialiPage = () => {
       subtitle: 'Essenziale e preciso',
       description: 'Un intervento mirato per rinfrescare e valorizzare il bagno senza interventi invasivi.',
       gradient: 'from-green-500 to-teal-500',
-      image: '/lovable-uploads/93914c07-47ca-4dec-bc2d-80e52e4d99ea.png',
+      image: '/lovable-uploads/pacchetto-93914c07.webp',
       imageAlt: 'Bagno in ristrutturazione con materiali e strumenti',
       services: [
         { icon: '🛁', title: 'Fornitura e posa rivestimenti/pavimenti', description: 'Posa professionale con tagli di precisione' },
@@ -31,7 +33,7 @@ const MaterialiPage = () => {
       subtitle: 'Il giusto equilibrio',
       description: 'Pensiamo noi a tutte le operazioni fondamentali per consegnarti un ambiente rinnovato e pronto all\'uso.',
       gradient: 'from-blue-500 to-purple-500',
-      image: '/lovable-uploads/bda3bec9-3e7e-45a8-abe0-f591ef371d8b.png',
+      image: '/lovable-uploads/pacchetto-bda3bec9.webp',
       imageAlt: 'Bagno moderno isometrico premium - Mid Package',
       services: [
         { icon: '🛠️', title: 'Demolizione rivestimenti e pavimentazione', description: 'Rimozione materiali obsoleti' },
@@ -46,7 +48,7 @@ const MaterialiPage = () => {
       subtitle: 'Chiavi in mano',
       description: 'Con il nostro servizio chiavi in mano, ci occupiamo dall\'inizio alla fine di ogni fase della ristrutturazione del tuo bagno.',
       gradient: 'from-yellow-500 to-orange-500',
-      image: '/lovable-uploads/819c5323-6436-4de6-9198-c17175c038bf.png',
+      image: '/lovable-uploads/pacchetto-819c5323.webp',
       imageAlt: 'Bagno moderno isometrico luxury - Luxury Package',
       services: [
         { icon: '📦', title: 'Trasporto materiali e arredo nuovo', description: 'Gestiamo ritiro e consegna in totale sicurezza' },
@@ -69,28 +71,28 @@ const MaterialiPage = () => {
       <Navigation />
 
       {/* Hero Section con icona */}
-      <section className="relative pt-28 pb-12 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-primary to-primary/80 rounded-2xl mb-8 shadow-lg">
-            <Bath className="w-10 h-10 text-white" />
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">
+          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-3">
             Ristrutturazione Bagno
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Rifacciamo il tuo bagno a Milano: demolizione, nuovi pavimenti e rivestimenti, sanitari e rubinetteria.
           </p>
 
-          <CtaChiamaPreventivo stanza="bagno" className="mt-8" />
+          <CtaChiamaPreventivo className="mt-5" />
         </div>
       </section>
+
+      <LavoriPrimaDopo lavori={['bagno']} titolo="Un nostro lavoro: prima e dopo" className="pb-10" />
+
+      <ModuloRapido titolo="Vuoi rifare il bagno? Ti richiamiamo noi" lavoro="Bagno" className="pb-6" />
 
       {/* Sezione pacchetti in stile Sala Living */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <div className="flex justify-center mb-16 px-2">
+          <div className="flex justify-center mb-10 px-2">
             <div className="flex bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-xl border border-slate-200 dark:border-slate-700 w-full sm:w-auto overflow-x-auto">
               {(['standard','premium','super-premium'] as const).map((key) => (
                 <Button

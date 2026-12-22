@@ -2,6 +2,8 @@ import { Youtube, Instagram, Linkedin, Facebook } from "lucide-react";
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
+import LavoriPrimaDopo from "@/components/LavoriPrimaDopo";
+import ModuloRapido from "@/components/ModuloRapido";
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const SocialPage = () => {
@@ -58,21 +60,24 @@ const SocialPage = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-28 pb-20 bg-background">
+      <section className="pt-24 pb-10 bg-background">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-5xl font-light text-foreground mb-6">
-            I Nostri Social Media
+          <h1 className="text-4xl md:text-5xl font-light text-foreground mb-3">
+            Foto e video dei lavori
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Seguici sui nostri canali social per rimanere aggiornato sui progetti, 
-            le novità e i dietro le quinte di Edil Fast Milano
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Qui sotto alcuni lavori prima e dopo. I video sono sui nostri canali social, in fondo alla pagina.
           </p>
-          <CtaChiamaPreventivo className="mt-8" note="Ti piace quello che vedi? Sopralluogo e preventivo gratuiti a Milano" />
+          <CtaChiamaPreventivo className="mt-5" />
         </div>
       </section>
 
+      <LavoriPrimaDopo className="pb-12" />
+
+      <ModuloRapido titolo="Vuoi un lavoro così a casa tua?" />
+
       {/* Main Content */}
-      <section className="py-20 bg-background relative overflow-hidden">
+      <section className="py-14 bg-background relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-primary"></div>
@@ -81,6 +86,7 @@ const SocialPage = () => {
         </div>
 
         <div className="max-w-6xl mx-auto px-6 relative z-10">
+          <h2 className="mb-8 text-center text-2xl font-semibold text-secondary">I video sui nostri social</h2>
           {/* Main Social Platforms */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {mainSocials.map((social, index) => {
@@ -147,10 +153,6 @@ const SocialPage = () => {
           </div>
         </div>
 
-      </section>
-
-      <section className="pb-20 px-6">
-        <CtaChiamaPreventivo note="Vuoi un lavoro così a casa tua? Chiamaci o chiedi il preventivo gratuito" />
       </section>
 
       {/* Footer */}

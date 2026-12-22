@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Building, Zap, Leaf, Clock, Hammer, TrendingUp, Calendar, Euro, X, ChevronLeft, ChevronRight, MapPin, Construction, Instagram, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Building, Zap, Leaf, Clock, Hammer, Calendar, Euro, X, ChevronLeft, ChevronRight, MapPin, Construction, Instagram, ArrowRight } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import ModuloRapido from '@/components/ModuloRapido';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { Slider } from '@/components/ui/slider';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,8 +23,6 @@ interface Project {
   area: string;
   duration: string;
   investment: string;
-  valueIncrease: string;
-  roi: string;
   location: string;
   gallery: string[];
   features: string[];
@@ -43,8 +42,6 @@ const projects: Project[] = [{
   area: '12 m²',
   duration: '1 settimana',
   investment: '€18.000',
-  valueIncrease: '€28.000',
-  roi: '+55%',
   location: 'Residenza privata',
   gallery: ['/lovable-uploads/c15b2e02-5ad6-4a92-badf-34df1fda79ed.png', '/lovable-uploads/7af50e1d-329a-4409-9f15-dfbe30a8643f.png'],
   features: ['Doppio lavabo con doppio specchio', 'Doccia su misura', 'Sanitari nuovi', 'Rivestimenti in gres effetto marmo'],
@@ -62,8 +59,6 @@ const projects: Project[] = [{
   area: '18 m²',
   duration: '2 settimane',
   investment: '€15.000',
-  valueIncrease: '€25.000',
-  roi: '+67%',
   location: 'Residenza privata',
   gallery: ['/lovable-uploads/e043ab21-2898-4ebc-b299-8bfb4886f621.png', '/lovable-uploads/6241ae0f-2a26-4e53-860d-8db5b1e1c98c.png'],
   features: ['Velette in cartongesso', 'Faretti led integrati', 'Pavimento in lamellare', 'Imbiancatura professionale', 'Montaggio e trasporto arredi', 'Demolizione e ricostruzione spazi interni'],
@@ -81,8 +76,6 @@ const projects: Project[] = [{
   area: '16 m²',
   duration: '2 settimane',
   investment: '€22.000',
-  valueIncrease: '€35.000',
-  roi: '+59%',
   location: 'Appartamento privato',
   gallery: ['/lovable-uploads/d48d0757-ef92-4c70-b99c-5a1f521a9cf7.png', '/lovable-uploads/19ef2037-c5fa-4553-98d9-d0643f1edda1.png'],
   features: ['Armadi a ponte su misura in legno', 'Letto integrato con testiera imbottita', 'Parquet in legno pregiato', 'Illuminazione LED incassata', 'Ottimizzazione spazi di storage'],
@@ -215,27 +208,6 @@ const ProjectCard = ({
                 <Slider value={sliderValue} onValueChange={setSliderValue} onPointerDown={() => setIsDragging(true)} onPointerUp={() => setIsDragging(false)} max={100} step={1} className="w-full h-full opacity-0 cursor-grab active:cursor-grabbing" />
               </div>
 
-              {/* Value Increase Overlay */}
-              <AnimatePresence>
-                {isHovered && <motion.div initial={{
-                opacity: 0,
-                y: 20
-              }} animate={{
-                opacity: 1,
-                y: 0
-              }} exit={{
-                opacity: 0,
-                y: 20
-              }} className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center pb-6">
-                    <div className="text-center text-white">
-                      <div className="flex items-center gap-2 justify-center mb-2">
-                        <TrendingUp size={20} className="text-green-400" />
-                        <span className="text-2xl font-bold text-green-400">{project.roi}</span>
-                      </div>
-                      <div className="text-sm opacity-90">Aumento di valore</div>
-                    </div>
-                  </motion.div>}
-              </AnimatePresence>
             </div>
           )}
         </div>
@@ -275,10 +247,6 @@ const ProjectCard = ({
                 <Euro size={16} className="text-primary" />
                 <span className="text-muted-foreground">{project.investment}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <TrendingUp size={16} className="text-green-600" />
-                <span className="text-green-600 font-medium">{project.valueIncrease}</span>
-              </div>
             </div>
           </div>
 
@@ -304,7 +272,7 @@ const ProgettiPage = () => {
       
       <main className="pt-16 min-h-screen bg-background">
         {/* Header Section */}
-        <div className="text-center py-16 px-6">
+        <div className="text-center py-10 px-6">
           <motion.h1 className="text-5xl lg:text-6xl font-light text-secondary mb-6" initial={{
           opacity: 0,
           y: 20
@@ -338,6 +306,8 @@ const ProgettiPage = () => {
             {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onOpenModal={handleOpenModal} />)}
           </div>
 
+          <ModuloRapido titolo="Vuoi un lavoro così a casa tua?" className="mt-12" />
+
           {/* CTA Section */}
           <motion.div className="text-center mt-16" initial={{
           opacity: 0,
@@ -355,11 +325,11 @@ const ProgettiPage = () => {
               </h3>
               <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
                 Ogni progetto inizia con un'idea e si realizza con la nostra esperienza. 
-                Contattaci per scoprire come possiamo aumentare il valore della tua proprietà.
+                Sopralluogo e preventivo sono gratuiti.
               </p>
               <button 
                 className="group relative px-8 py-4 bg-gradient-to-r from-primary to-primary/80 text-white rounded-2xl font-medium tracking-wide hover:shadow-2xl transition-all duration-300 overflow-hidden"
-                onClick={() => navigate('/contatti')}
+                onClick={() => navigate('/contatti#contact-form')}
               >
                 <span className="relative z-10">Richiedi Preventivo</span>
                 <div className="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
@@ -492,10 +462,6 @@ const ProgettiPage = () => {
                           <span>{selectedProject.investment}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm">
-                          <TrendingUp className="h-4 w-4 text-primary flex-shrink-0" />
-                          <span className="text-green-600 font-medium">{selectedProject.roi}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
                           <span className="text-primary">👤</span>
                           <span>{selectedProject.client}</span>
                         </div>
@@ -526,7 +492,7 @@ const ProgettiPage = () => {
 
                     {/* CTA */}
                     <div className="pt-4 border-t sticky bottom-0 bg-background/95 backdrop-blur-sm">
-                      <Button className="w-full" onClick={() => navigate('/contatti')}>
+                      <Button className="w-full" onClick={() => navigate('/contatti#contact-form')}>
                         Richiedi Preventivo per Progetto Simile
                       </Button>
                     </div>
