@@ -6,6 +6,12 @@
 All colors MUST be HSL.
 */
 
+@layer utilities {
+  /* Arancione del marchio, più scuro: testo bianco leggibile sui pulsanti Chiama e Richiamatemi */
+  .bg-chiama { background-color: hsl(20 85% 42%); }
+  .bg-chiama:hover { background-color: hsl(20 85% 34%); }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

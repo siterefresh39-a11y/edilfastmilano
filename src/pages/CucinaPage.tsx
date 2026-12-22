@@ -5,22 +5,24 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
+import ModuloRapido from "@/components/ModuloRapido";
+import LavoriPrimaDopo from "@/components/LavoriPrimaDopo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ChefHat, Check, Sparkles, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CucinaPage = () => {
-  const [selectedPackage, setSelectedPackage] = useState<'standard' | 'premium' | 'super-premium'>('standard');
+  const [selectedPackage, setSelectedPackage] = useState<'standard' | 'premium' | 'super-premium'>('super-premium');
   const [isAnimating, setIsAnimating] = useState(false);
 
   const getImageForPackage = (pkg: 'standard' | 'premium' | 'super-premium') => {
     switch (pkg) {
       case 'standard':
-        return "/lovable-uploads/36938368-ad52-4a38-b70d-1ae8cda58b44.png"; // entry-level (rosso)
+        return "/lovable-uploads/pacchetto-36938368.webp"; // entry-level (rosso)
       case 'premium':
-        return "/lovable-uploads/b413d1ec-e2d9-46b5-ac7e-7c0586505184.png"; // premium (verde)
+        return "/lovable-uploads/pacchetto-b413d1ec.webp"; // premium (verde)
       case 'super-premium':
-        return "/lovable-uploads/8c69dd49-3b04-426a-addf-0157c027eb9a.png"; // super premium (blu)
+        return "/lovable-uploads/pacchetto-8c69dd49.webp"; // super premium (blu)
     }
   };
 
@@ -100,28 +102,28 @@ const CucinaPage = () => {
       <Navigation />
 
       {/* Hero Section con icona */}
-      <section className="relative pt-28 pb-12 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-primary to-primary/80 rounded-2xl mb-8 shadow-lg">
-            <ChefHat className="w-10 h-10 text-white" />
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">
+          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-3">
             Ristrutturazione Cucina
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Ristrutturiamo la tua cucina a Milano: demolizioni, piastrelle, pittura e montaggio dei mobili.
           </p>
 
-          <CtaChiamaPreventivo stanza="cucina" className="mt-8" />
+          <CtaChiamaPreventivo className="mt-5" />
         </div>
       </section>
+
+      <LavoriPrimaDopo lavori={['cucina']} titolo="Un nostro lavoro: prima e dopo" className="pb-10" />
+
+      <ModuloRapido titolo="Vuoi rifare la cucina? Ti richiamiamo noi" lavoro="Cucina" className="pb-6" />
 
       {/* Sezione pacchetti in stile Sala Living */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <div className="flex justify-center mb-16 px-2">
+          <div className="flex justify-center mb-10 px-2">
             <div className="flex bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-xl border border-slate-200 dark:border-slate-700 w-full sm:w-auto overflow-x-auto">
               {(['standard','premium','super-premium'] as const).map((key) => (
                 <Button

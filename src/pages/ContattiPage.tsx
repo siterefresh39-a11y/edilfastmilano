@@ -12,13 +12,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { trackFormConversion } from '@/lib/consent';
+import { inviaRichiesta } from '@/lib/richiesta';
 
 // Form validation schema
 const formSchema = z.object({
   name: z.string().min(2, 'Il nome deve avere almeno 2 caratteri'),
-  surname: z.string().optional(),
-  email: z.string().email('Inserisci un indirizzo email valido').optional().or(z.literal('')),
   phone: z.string().min(6, 'Inserisci un numero di telefono per essere richiamato'),
   interestedRooms: z.array(z.string()),
   projectDescription: z.string().optional(),
@@ -56,8 +54,6 @@ const ContattiPage = () => {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      surname: '',
-      email: '',
       phone: '',
       interestedRooms: ['cucina', 'salotto', 'bagno', 'camera', 'cantina'].includes(preselectedRoom) ? [preselectedRoom] : [],
       projectDescription: '',
@@ -93,9 +89,6 @@ const ContattiPage = () => {
       }, 100);
     }
   }, [location.hash]);
-
-  // Endpoint del modulo (Google Apps Script)
-  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzL8XiGlfkvGtci58zz1OSXiUNhz_jmIAbeqFuwADoj4cAS9KC76H_LC6892wCC9pDV3w/exec';
 
   const roomOptions = [
     { id: 'cucina', label: 'Cucina' },
@@ -149,35 +142,18 @@ const ContattiPage = () => {
         ? `${formattedRooms} (pacchetto scelto sul sito: ${preselectedPackage})`
         : formattedRooms;
 
-      // Prepare email data
-      const emailData = {
-      nome: data.name,
-      cognome: data.surname || '-',
-      email: data.email || '',
-      telefono: data.phone,
-      lavori_richiesti: roomsWithPackage,
-      descrizione: data.projectDescription || 'Nessuna descrizione fornita'
-    };
-
-      // Invio tramite Google Apps Script
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(emailData)
+      await inviaRichiesta({
+        nome: data.name,
+        telefono: data.phone,
+        lavori: roomsWithPackage,
+        descrizione: data.projectDescription
       });
-      const result = await response.json();
-      if (!result.ok) {
-        throw new Error('Invio non riuscito');
-      }
 
       // Success feedback
       toast({
         title: "Messaggio inviato!",
         description: "Ti ricontatteremo presto per discutere del tuo progetto.",
       });
-
-      // Conversione "richiesta preventivo" per Google Ads (solo se l'utente ha dato il consenso)
-      trackFormConversion();
 
       // Reset form
       form.reset();
@@ -205,21 +181,21 @@ const ContattiPage = () => {
       <main className="pt-16">
         <section
           ref={sectionRef}
-          className="min-h-screen bg-background flex items-center py-12 lg:py-24"
+          className="min-h-screen bg-background flex items-center py-8 lg:py-24"
         >
-          <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-7xl mx-auto px-4 lg:px-6">
             <div
-              className={`text-center mb-10 lg:mb-20 transition-all duration-1000 ${
+              className={`text-center mb-6 lg:mb-20 transition-all duration-1000 ${
                 isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-12'
               }`}
             >
-              <h1 className="text-5xl lg:text-6xl font-light text-secondary mb-6">
+              <h1 className="text-3xl lg:text-6xl font-light text-secondary mb-3">
                 Preventivo e sopralluogo
                 <span className="block text-primary font-medium">gratuiti a Milano</span>
               </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 Lascia nome e telefono: ti richiamiamo per fissare il sopralluogo.
                 {' '}Preferisci parlare subito?{' '}
                 <a href="tel:+393515663803" className="font-semibold text-primary underline-offset-4 hover:underline">
@@ -231,7 +207,7 @@ const ContattiPage = () => {
             <div className="grid lg:grid-cols-2 gap-16">
               {/* Contact Information */}
               <div
-                className={`order-2 lg:order-1 transition-all duration-1000 delay-300 ${
+                className={`order-2 lg:order-1 transition-all duration-500 ${
                   isVisible 
                     ? 'opacity-100 translate-y-0' 
                     : 'opacity-0 translate-y-12'
@@ -276,13 +252,13 @@ const ContattiPage = () => {
               <div
                 id="contact-form"
                 ref={formRef}
-                className={`order-1 lg:order-2 transition-all duration-1000 delay-500 ${
+                className={`scroll-mt-24 order-1 lg:order-2 transition-all duration-500 ${
                   isVisible 
                     ? 'opacity-100 translate-y-0' 
                     : 'opacity-0 translate-y-12'
                 }`}
               >
-                <div className="bg-white rounded-3xl p-8 shadow-2xl border border-border/50">
+                <div className="bg-white rounded-3xl p-6 lg:p-8 shadow-2xl border border-border/50">
                   {preselectedPackage && preselectedRoom && !submitted && (
                     <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm text-secondary">
                       Hai scelto: <span className="font-semibold">{roomOptions.find(r => r.id === preselectedRoom)?.label || preselectedRoom}</span>, pacchetto <span className="font-semibold">{preselectedPackage}</span>. È già indicato qui sotto: lascia nome e telefono e ti richiamiamo.
@@ -320,8 +296,8 @@ const ContattiPage = () => {
                   )}
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                      {/* Nome e Cognome */}
-                      <div className="grid md:grid-cols-2 gap-6">
+                      {/* Nome */}
+                      <div>
                         <FormField
                           control={form.control}
                           name="name"
@@ -333,6 +309,7 @@ const ContattiPage = () => {
                               <FormControl>
                                 <Input
                                   {...field}
+                                  autoComplete="name"
                                   placeholder="Il tuo nome"
                                   className="px-4 py-3 rounded-xl border border-border bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300"
                                 />
@@ -341,49 +318,7 @@ const ContattiPage = () => {
                             </FormItem>
                           )}
                         />
-                        
-                        <FormField
-                          control={form.control}
-                          name="surname"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-sm font-medium text-secondary">
-                                Cognome
-                              </FormLabel>
-                              <FormControl>
-                                <Input
-                                  {...field}
-                                  placeholder="Il tuo cognome"
-                                  className="px-4 py-3 rounded-xl border border-border bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
                       </div>
-
-                      {/* Email */}
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-sm font-medium text-secondary">
-                              Email
-                            </FormLabel>
-                            <FormControl>
-                              <Input
-                                {...field}
-                                type="email"
-                                placeholder="la-tua-email@esempio.it"
-                                className="px-4 py-3 rounded-xl border border-border bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300"
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
 
                       {/* Telefono */}
                       <FormField
@@ -398,6 +333,7 @@ const ContattiPage = () => {
                               <Input
                                 {...field}
                                 type="tel"
+                                autoComplete="tel"
                                 placeholder="Es. 351 123 4567"
                                 className="px-4 py-3 rounded-xl border border-border bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300"
                               />
@@ -460,7 +396,7 @@ const ContattiPage = () => {
                             <FormControl>
                               <Textarea
                                 {...field}
-                                rows={4}
+                                rows={3}
                                 placeholder="Descrivi il tuo progetto..."
                                 className="px-4 py-3 rounded-xl border border-border bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 resize-none"
                                 maxLength={500}
@@ -510,7 +446,7 @@ const ContattiPage = () => {
                               Invio in corso...
                             </>
                           ) : (
-                            'Invia Richiesta'
+                            'Richiamatemi'
                           )}
                         </span>
                         {!isSubmitting && (

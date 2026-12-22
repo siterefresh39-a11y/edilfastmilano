@@ -4,6 +4,7 @@ import { ChefHat, Sofa, Bath, Bed, Warehouse } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CtaChiamaPreventivo from '@/components/CtaChiamaPreventivo';
+import ModuloRapido from '@/components/ModuloRapido';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const ServiziPage = () => {
@@ -72,11 +73,11 @@ const ServiziPage = () => {
       <main className="pt-16">
         <section
           ref={sectionRef}
-          className="min-h-screen bg-background flex items-center py-24"
+          className="bg-background flex items-center py-12 lg:py-24"
         >
           <div className="max-w-7xl mx-auto px-6">
             <div
-              className={`text-center mb-20 transition-all duration-1000 ${
+              className={`text-center mb-10 transition-all duration-1000 ${
                 isVisible 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-12'
@@ -130,6 +131,7 @@ const ServiziPage = () => {
             </div>
 
             <CtaChiamaPreventivo className="mt-16" />
+            <ModuloRapido className="mt-12" />
           </div>
         </section>
       </main>

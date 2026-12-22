@@ -44,11 +44,27 @@ export function getStoredChoice(): Choice | null {
   }
 }
 
+// Codice del clic sull'annuncio (gclid ecc.), letto dall'indirizzo di arrivo e tenuto solo in memoria.
+// Cambiando pagina sparisce dall'indirizzo: chi accetta i cookie dopo aver navigato
+// risulterebbe come visita senza annuncio e la conversione non verrebbe attribuita.
+const landingClickParams: [string, string][] = ['gclid', 'gbraid', 'wbraid']
+  .map((k): [string, string] => [k, new URLSearchParams(window.location.search).get(k) || ''])
+  .filter(([, v]) => v);
+
+function restoreClickParams() {
+  const url = new URL(window.location.href);
+  const missing = landingClickParams.filter(([k]) => !url.searchParams.has(k));
+  if (missing.length === 0) return;
+  missing.forEach(([k, v]) => url.searchParams.set(k, v));
+  window.history.replaceState(window.history.state, '', url);
+}
+
 let tagLoaded = false;
 
 function loadGoogleTag() {
   if (tagLoaded) return;
   tagLoaded = true;
+  restoreClickParams();
   ensureGtag();
   w.gtag!('js', new Date());
   const s = document.createElement('script');

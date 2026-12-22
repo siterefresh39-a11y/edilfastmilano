@@ -5,10 +5,11 @@ import HowItWorksSection from '@/components/HowItWorksSection';
 import InteractiveHouseSection from '@/components/InteractiveHouseSection';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import Footer from '@/components/Footer';
+import LavoriPrimaDopo from '@/components/LavoriPrimaDopo';
+import ModuloRapido from '@/components/ModuloRapido';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { MessageCircle, Phone, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
 const Index = () => {
   return <div className="relative">
       {/* Hero Section - Full screen with background image */}
@@ -21,6 +22,8 @@ const Index = () => {
 
       {/* Main Content Sections */}
       <main className="relative z-10">
+        <LavoriPrimaDopo className="bg-background py-12" titolo="Alcuni nostri lavori" />
+        <ModuloRapido className="bg-background pb-12" />
         <HowItWorksSection />
         <AboutSection />
         <InteractiveHouseSection />
@@ -51,14 +54,14 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
               href="tel:+393515663803"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-semibold px-8 sm:px-12 py-4 text-lg shadow-2xl transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-chiama text-white font-semibold px-8 sm:px-12 py-4 text-lg shadow-2xl transition-colors"
             >
               <Phone className="w-6 h-6" />
               Chiama ora
             </a>
             <div className="relative group inline-block w-full sm:w-auto flex justify-center">
               <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary blur-xl opacity-50 rounded-2xl group-hover:opacity-70 transition-opacity duration-300" />
-              <Link to="/contatti#contact-form" className="w-full sm:w-auto">
+              <a href="#richiesta" className="w-full sm:w-auto">
                 <Button 
                   size="lg" 
                   className="relative z-10 bg-gradient-to-r from-primary to-secondary hover:scale-105 transition-all duration-300 px-8 sm:px-12 py-6 text-base sm:text-lg font-semibold shadow-2xl group-hover:shadow-3xl w-full sm:w-auto"
@@ -73,12 +76,12 @@ const Index = () => {
                   Richiedi Subito un Preventivo
                   <Sparkles className="w-5 h-5 ml-3" />
                 </Button>
-              </Link>
+              </a>
             </div>
             </div>
             
             <p className="text-sm text-muted-foreground mt-6">
-              Risposta garantita entro 24 ore • Sopralluogo gratuito
+              Sopralluogo e preventivo gratuiti · Lun-Sab 7:00-20:00
             </p>
           </motion.div>
         </div>

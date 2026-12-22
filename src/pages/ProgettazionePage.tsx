@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CtaChiamaPreventivo from "@/components/CtaChiamaPreventivo";
+import ModuloRapido from "@/components/ModuloRapido";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Home, Check, ChevronLeft, ChevronRight, Sparkles, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -86,28 +87,26 @@ const ProgettazionePage = () => {
       <Navigation />
       
       {/* Hero Section con icona casa stilizzata */}
-      <section className="relative pt-28 pb-12 overflow-hidden">
+      <section className="relative pt-24 pb-10 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-primary to-primary/80 rounded-2xl mb-8 shadow-lg">
-            <Home className="w-10 h-10 text-white" />
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">
+          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-3">
             Ristrutturazione Sala Living
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Rinnoviamo il soggiorno a Milano: pavimenti, porte, pittura, controsoffitti e luci LED.
           </p>
 
-          <CtaChiamaPreventivo stanza="salotto" className="mt-8" />
+          <CtaChiamaPreventivo className="mt-5" />
         </div>
       </section>
+
+      <ModuloRapido titolo="Vuoi rinnovare il soggiorno? Ti richiamiamo noi" lavoro="Soggiorno" className="pb-6" />
 
       {/* Sezione di navigazione pacchetti innovativa */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <div className="flex justify-center mb-16 px-2">
+          <div className="flex justify-center mb-10 px-2">
             <div className="flex bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-xl border border-slate-200 dark:border-slate-700 w-full sm:w-auto overflow-x-auto">
               {Object.entries(packages).map(([key, pkg]) => (
                 <Button

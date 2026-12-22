@@ -9,7 +9,7 @@ const Footer = () => {
           {/* Logo a sinistra */}
           <div className="flex items-center">
             <img 
-              src="/lovable-uploads/cea07f37-a634-457a-aaa8-9afa6497024b.png" 
+              src="/lovable-uploads/logo-edilfast.webp" 
               alt="EDIL FAST Milano Logo"
               className="h-20 w-auto object-contain rounded-xl"
             />
